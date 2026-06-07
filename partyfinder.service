@@ -1,0 +1,19 @@
+[Unit]
+Description=FFXI PartyFinder WebSocket Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/partyfinder
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+Environment=PF_PORT=4444
+Environment=PF_HOST=0.0.0.0
+Environment=PF_MAX_CLIENTS=200
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
